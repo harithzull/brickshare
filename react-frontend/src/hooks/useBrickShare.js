@@ -14,13 +14,15 @@ import {
   shortAddress,
 } from "../lib/marketplace";
 import useMarketplace from "./useMarketplace";
+import useDemoBrickShare from "./useDemoBrickShare";
+import { IS_DEMO_MODE } from "../lib/demo-mode";
 import { switchToConfiguredChain } from "../lib/chain-config";
 
 const networkName =
   NETWORK_NAMES[EXPECTED_CHAIN_ID] || `Chain ${EXPECTED_CHAIN_ID}`;
 
 // Existing wallet and transaction orchestration, separated from page presentation.
-export default function useBrickShare({ mode = "live", propertyId = null }) {
+function useLiveBrickShare({ mode = "live", propertyId = null }) {
   const [wallet, setWallet] = useState(null);
   const [connecting, setConnecting] = useState(false);
   const [walletChain, setWalletChain] = useState(null);
@@ -346,3 +348,5 @@ export default function useBrickShare({ mode = "live", propertyId = null }) {
     dismissTx: () => setTx(null),
   };
 }
+
+export default IS_DEMO_MODE ? useDemoBrickShare : useLiveBrickShare;

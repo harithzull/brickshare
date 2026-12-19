@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { EXPECTED_CHAIN_ID, NETWORK_NAMES } from "../config";
+import { IS_DEMO_MODE } from "../lib/demo-mode";
 import { formatEth, shortAddress } from "../lib/marketplace";
 import Icon from "./Icon";
 import { Button } from "./ui";
@@ -49,8 +50,12 @@ export default function TransactionModal({ quote, onCancel, onConfirm }) {
       <p id="review-description">{quote.description}</p>
       <div className="review-network">
         <span className="network-dot" />
-        {NETWORK_NAMES[EXPECTED_CHAIN_ID] || `Chain ${EXPECTED_CHAIN_ID}`}
-        <span className="badge neutral">Test funds</span>
+        {IS_DEMO_MODE
+          ? "Interactive Demo"
+          : NETWORK_NAMES[EXPECTED_CHAIN_ID] || `Chain ${EXPECTED_CHAIN_ID}`}
+        <span className="badge neutral">
+          {IS_DEMO_MODE ? "Simulated" : "Test funds"}
+        </span>
       </div>
       <dl className="review-list">
         <div>
@@ -99,7 +104,7 @@ export default function TransactionModal({ quote, onCancel, onConfirm }) {
           onClick={onConfirm}
           icon="arrowUpRight"
         >
-          Continue in wallet
+          {IS_DEMO_MODE ? "Confirm demo transaction" : "Continue in wallet"}
         </Button>
       </div>
     </dialog>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { EXPECTED_CHAIN_ID, NETWORK_NAMES } from "../config";
+import { IS_DEMO_MODE } from "../lib/demo-mode";
 import { shortAddress } from "../lib/marketplace";
 import { routeHref } from "../lib/navigation";
 import Icon from "./Icon";
@@ -74,10 +75,18 @@ export default function Navbar({ route, app, auth }) {
   return (
     <>
       <div className="demo-strip">
-        <span className="demo-pill">TEST NETWORK</span>
-        <span>A real interface. Test funds only.</span>
+        <span className="demo-pill">
+          {IS_DEMO_MODE ? "INTERACTIVE DEMO" : "TEST NETWORK"}
+        </span>
+        <span>
+          {IS_DEMO_MODE
+            ? "Simulated on-chain state in your browser."
+            : "A real interface. Test funds only."}
+        </span>
         <span className="demo-strip-detail">
-          No real property ownership or returns.
+          {IS_DEMO_MODE
+            ? "No MetaMask or real funds required."
+            : "No real property ownership or returns."}
         </span>
       </div>
       <header className="site-header">
@@ -108,7 +117,9 @@ export default function Navbar({ route, app, auth }) {
                   app.market.status !== "ready" ? "offline" : ""
                 }`}
               />
-              {EXPECTED_CHAIN_ID === 31337
+              {IS_DEMO_MODE
+                ? "Interactive Demo"
+                : EXPECTED_CHAIN_ID === 31337
                 ? "Local testnet"
                 : NETWORK_NAMES[EXPECTED_CHAIN_ID] ||
                   `Chain ${EXPECTED_CHAIN_ID}`}
